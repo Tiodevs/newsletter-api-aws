@@ -10,6 +10,19 @@ provider:
   runtime: nodejs20.x
   region: us-east-1
   architecture: arm64
+  stage: dev
+  iamRoleStatements:
+    - Effect: Allow
+      Action:
+        - sqs:SendMessage
+        - sqs:ReceiveMessage
+        - sqs:DeleteMessage
+        - sqs:GetQueueAttributes
+      Resource: !GetAtt NewsletterQueue.Arn
+    - Effect: Allow
+      Action:
+        - s3:PutObject
+      Resource: !Sub "arn:aws:s3:::${NewsletterBucket}/*"
 
 package:
   individually: true
@@ -24,3 +37,24 @@ functions:
     handler: handler.handler
     events:
       - httpApi: "*"
+    environment:
+      SQS_QUEUE_URL: !Ref NewsletterQueue
+  worker:
+    handler: src/workers/emailWorker.handler
+    events:
+      - sqs:
+          arn: !GetAtt NewsletterQueue.Arn
+    environment:
+      RESEND_API_KEY: ${env:RESEND_API_KEY, 'your-default-key'}
+      S3_BUCKET_NAME: !Ref NewsletterBucket
+
+resources:
+  Resources:
+    NewsletterQueue:
+      Type: AWS::SQS::Queue
+      Properties:
+        QueueName: newsletter-queue
+    NewsletterBucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: newsletter-logs-dev
