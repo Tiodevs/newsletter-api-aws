@@ -2,8 +2,14 @@
   "name": "newsletter",
   "version": "1.0.0",
   "description": "",
+  "scripts": {
+    "dev": "serverless offline --reloadHandler"
+  },
   "dependencies": {
     "express": "^4.19.2",
     "serverless-http": "^3.2.0"
+  },
+  "devDependencies": {
+    "serverless-offline": "^14.4.0"
   }
 }
