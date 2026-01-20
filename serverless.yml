@@ -4,6 +4,7 @@ service: newsletter
 
 plugins:
   - serverless-offline
+  - serverless-offline-sqs
 
 provider:
   name: aws

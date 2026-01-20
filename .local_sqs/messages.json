@@ -1,0 +1,42 @@
+[
+  {
+    "id": "local-1768855274903",
+    "queueUrl": "[object Object]",
+    "body": {
+      "email": "teste@example.com"
+    },
+    "timestamp": "2026-01-19T20:41:14.903Z"
+  },
+  {
+    "id": "local-1768855417564",
+    "queueUrl": "[object Object]",
+    "body": {
+      "email": "teste2@example.com"
+    },
+    "timestamp": "2026-01-19T20:43:37.564Z"
+  },
+  {
+    "id": "local-1768855430908",
+    "queueUrl": "[object Object]",
+    "body": {
+      "email": "f.p.santos@grupoboticario.com.br"
+    },
+    "timestamp": "2026-01-19T20:43:50.908Z"
+  },
+  {
+    "id": "local-1768855457836",
+    "queueUrl": "[object Object]",
+    "body": {
+      "email": "teste3@example.com"
+    },
+    "timestamp": "2026-01-19T20:44:17.836Z"
+  },
+  {
+    "id": "local-1768855543016",
+    "queueUrl": "http://localhost:9324/queue/newsletter-queue",
+    "body": {
+      "email": "santospefelipe@gmail.com"
+    },
+    "timestamp": "2026-01-19T20:45:43.016Z"
+  }
+]

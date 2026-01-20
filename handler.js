@@ -1,3 +1,6 @@
+// Load local .env for dev (serverless-offline doesn't load .env into lambdas)
+try { require('dotenv').config(); } catch (e) { /* ignore if not present */ }
+
 const serverless = require("serverless-http");
 const express = require("express");
 const app = express();
